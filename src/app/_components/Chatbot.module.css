@@ -261,3 +261,57 @@
     bottom: 88px;
   }
 }
+
+.answerLink {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.answerLink:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    left: 10px;
+    right: 10px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: auto;
+    height: min(72dvh, 560px);
+    max-height: calc(100dvh - 110px - env(safe-area-inset-top));
+  }
+
+  .toggle {
+    left: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+  }
+
+  .inputRow {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+
+  .dots span {
+    animation: none;
+    opacity: 0.7;
+  }
+}
