@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaWhatsapp, FaMobileAlt, FaUniversity } from "react-icons/fa";
 import Countdown from "./_components/Countdown";
+import HeroBackground from "./_components/HeroBackground";
 import AnimateOnScroll from "./_components/AnimateOnScroll";
 import CopyField from "./_components/CopyField";
 import { SITE, SOCIAL, ACHIEVEMENTS, DONATE } from "./_lib/constants";
@@ -16,14 +17,7 @@ export default function Home() {
   return (
     <>
       <section className={styles.hero}>
-        <video
-          className={styles.heroVideo}
-          src="/hero-bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
+        <HeroBackground />
         <div className={styles.heroOverlay} />
         <div className={`container ${styles.heroContent}`}>
           <div className={styles.heroBadge}>
