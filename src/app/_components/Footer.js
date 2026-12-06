@@ -97,6 +97,13 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className={styles.developerCredit}>
+          <span>Website designed &amp; developed by </span>
+          <a href="https://elvis-bitolo.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo — web developer portfolio">
+            Elvis Bitolo
+          </a>
+        </div>
+
         <div className={styles.bottom}>
           <p>&copy; {year} {SITE.name}. All rights reserved.</p>
           <p className={styles.harambee}>
