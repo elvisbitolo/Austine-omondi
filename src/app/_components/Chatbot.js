@@ -1,239 +1,126 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import {
-  FaCommentDots,
-  FaTimes,
-  FaPaperPlane,
-  FaWhatsapp,
-} from "react-icons/fa";
-import { SITE, SOCIAL } from "../_lib/constants";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { FaCommentDots, FaTimes, FaPaperPlane, FaWhatsapp } from "react-icons/fa";
+import { SITE, SOCIAL, DONATE } from "../_lib/constants";
 import styles from "./Chatbot.module.css";
 
-const KB = [
-  {
-    keywords: ["hello", "hi", "hey", "jambo", "habari", "mambo", "sasa", "jump"],
-    answer:
-      "Jambo! Karibu. I'm the campaign assistant. Ask me about Austine, his manifesto, events, or how to volunteer.",
-  },
-  {
-    keywords: [
-      "who is austine",
-      "who is mr",
-      "who are you",
-      "candidate",
-      "aspirant",
-      "tell me about austine",
-      "about him",
-    ],
-    answer:
-      "Austine Omondi is an MCA aspirant for Karura Ward in the 2027 Kenyan General Elections. He's an educator, youth leader, environmentalist, and philanthropist, and the founder of Brilliant Angels CBO in Githogoro.",
-  },
-  {
-    keywords: ["mca", "county assembly", "what does mca", "member of county"],
-    answer:
-      "An MCA is a Member of County Assembly — the elected representative of a ward in the county assembly. Austine is running to represent Karura Ward in 2027.",
-  },
-  {
-    keywords: ["manifesto", "promise", "policies", "agenda", "plan", "vision"],
-    answer:
-      "Austine's manifesto is built on 8 pillars: education & youth empowerment, environmental conservation, healthcare & social welfare, infrastructure & development, youth jobs & SME support, transparency & accountability, sports & talent, and community security. Read it on the Manifesto page.",
-  },
-  {
-    keywords: ["event", "rally", "meeting", "registration", "id card"],
-    answer:
-      "The current event is the National ID Registration Drive in Karura Ward. Check the Events page for the latest updates and photos.",
-  },
-  {
-    keywords: ["election", "vote", "2027", "general", "when"],
-    answer:
-      "The Kenya General Elections are in August 2027. There's a live countdown on the homepage so we never lose sight of the goal!",
-  },
-  {
-    keywords: ["whatsapp", "group", "wa group"],
-    answer:
-      "Join the official WhatsApp group to get campaign updates, rally info, and volunteer opportunities. Just tap the green 'Join WhatsApp Group' button on the home or contact page.",
-  },
-  {
-    keywords: ["volunteer", "support", "join", "help", "get involved"],
-    answer:
-      "Karibu sana! Every hand counts. Head to the Contact page to sign up as a volunteer, or join the WhatsApp group to get involved right away.",
-  },
-  {
-    keywords: ["where is karura", "karura ward", "location", "nairobi"],
-    answer:
-      "Karura Ward is in Nairobi, within Westlands Constituency. Austine is an MCA aspirant for this ward in the 2027 elections.",
-  },
-  {
-    keywords: ["contact", "phone", "call", "email", "number", "reach"],
-    answer: `You can reach the campaign on ${SITE.phone[0]} or ${SITE.phone[1]}, or email ${SITE.email}. Full details are on the Contact page.`,
-  },
-  {
-    keywords: ["brilliant", "cbo", "school", "githogoro", "community"],
-    answer:
-      "Austine founded and chairs Brilliant Angels CBO, which runs a community school, the Sulwe Mentorship & Scholarship programme, and the Adopt a Child initiative in Githogoro. Visit brilliant-angel-cbo.vercel.app to learn more.",
-  },
+const KNOWLEDGE = [
+  { terms: ["hello", "hi", "hey", "jambo", "habari", "mambo", "sasa"], answer: "Jambo! Karibu. I'm the campaign assistant. I can help with Austine's background, manifesto, events, volunteering, voter information and campaign contacts." },
+  { terms: ["who", "austine", "candidate", "aspirant", "background", "about"], answer: "Austine Omondi is an MCA aspirant for Karura Ward in the 2027 Kenyan General Elections. He is an educator, youth leader, environmentalist and philanthropist, and founded Brilliant Angels CBO in Githogoro.", link: ["/about", "Read Austine's biography"] },
+  { terms: ["mca", "county assembly", "role", "responsibility"], answer: "An MCA (Member of County Assembly) represents a ward in the County Assembly. The role includes representing residents, participating in county law-making, oversight of the county executive and approving county plans and budgets." },
+  { terms: ["manifesto", "promise", "policy", "agenda", "plan", "vision", "priority"], answer: "The manifesto covers education and youth empowerment, environmental conservation, healthcare and social welfare, infrastructure, jobs and SME support, transparency, sports and talent, and community security.", link: ["/manifesto", "Explore the manifesto"] },
+  { terms: ["event", "rally", "meeting", "registration", "id card", "calendar"], answer: "Campaign events and community activities are published on the Events page. Check there for the latest confirmed information.", link: ["/events", "View campaign events"] },
+  { terms: ["election", "vote", "2027", "general election", "when"], answer: "The next Kenyan General Election is scheduled for August 2027. The homepage countdown tracks the scheduled election date." },
+  { terms: ["whatsapp", "group", "chat"], answer: "You can contact the campaign team directly or join its WhatsApp community using the official campaign link." , external: [SOCIAL.whatsapp, "Join WhatsApp group"] },
+  { terms: ["volunteer", "support", "join", "help", "involved", "participate"], answer: "Thank you for your interest. The campaign welcomes people who want to volunteer, share ideas or support community activities. Use the contact page to get in touch.", link: ["/contact", "Volunteer or contact the team"] },
+  { terms: ["where", "karura", "location", "nairobi", "westlands", "ward"], answer: "Karura Ward is in Westlands Constituency, Nairobi City County, Kenya." },
+  { terms: ["contact", "phone", "call", "email", "number", "reach"], answer: `You can reach the campaign on ${SITE.phone[0]} or ${SITE.phone[1]}, or email ${SITE.email}.`, link: ["/contact", "Open contact page"] },
+  { terms: ["brilliant", "cbo", "school", "githogoro", "sulwe", "adopt a child"], answer: "Brilliant Angels CBO was founded by Austine and works in Githogoro through community education and mentorship initiatives.", external: ["https://brilliant-angel-cbo.vercel.app", "Visit Brilliant Angels"] },
+  { terms: ["mpesa", "donate", "donation", "contribute", "bank", "paybill", "fund"], answer: `The website lists the campaign's M-Pesa and bank contribution instructions. M-Pesa: ${DONATE.mpesa}. KCB Paybill: ${DONATE.bank.paybill}; account: ${DONATE.bank.account}. Please verify payment details with the campaign team before sending.`, link: ["/support", "View support information"] },
+  { terms: ["polling", "station", "registered voter", "voter", "registration"], answer: "The Voter Information page contains the polling-centre and station breakdown currently published on this website. These figures are historical 2022 register data, not live registration totals.", link: ["/voters", "View voter information"] },
+  { terms: ["education", "bursary", "school", "youth", "jobs", "health", "road", "security", "environment", "sports"], answer: "These topics are addressed in the campaign manifesto. It outlines proposals covering education, youth opportunities, healthcare, infrastructure, environmental conservation, sports and community safety.", link: ["/manifesto", "Read the manifesto"] },
 ];
 
-const QUICK_QUESTIONS = [
-  "What is an MCA?",
-  "What's your manifesto?",
-  "How can I volunteer?",
-  "Join WhatsApp group",
-  "When are the elections?",
-];
+const QUICK_QUESTIONS = ["Who is Austine?", "What is an MCA?", "What's in the manifesto?", "How can I volunteer?", "How do I contact the team?", "How can I support?"];
+const GREETING = "Jambo! I'm the campaign website assistant. Ask me about Austine, the manifesto, campaign events, volunteering or contact details.";
+const STOP_WORDS = new Set(["the", "a", "an", "is", "are", "what", "how", "can", "i", "do", "for", "to", "of", "and", "in", "on", "me", "my", "please", "tell", "about"]);
 
-const GREETING =
-  "Jambo! I'm the campaign assistant. Ask me about Austine, his manifesto, events, or how to volunteer.";
-
-const HANDOFF =
-  "I'm just a simple assistant and couldn't find the answer to that. The campaign team would love to help — tap the button below to chat with us on WhatsApp.";
+function normalize(value) {
+  return value.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
 
 function getReply(message) {
-  const text = message.toLowerCase();
-  for (const item of KB) {
-    if (item.keywords.some((k) => text.includes(k))) return item.answer;
+  const query = normalize(message);
+  const tokens = query.split(" ").filter((word) => word.length > 2 && !STOP_WORDS.has(word));
+  let best = null;
+  let bestScore = 0;
+
+  for (const item of KNOWLEDGE) {
+    const score = item.terms.reduce((total, term) => {
+      const normalizedTerm = normalize(term);
+      if (query.includes(normalizedTerm)) return total + (normalizedTerm.includes(" ") ? 3 : 2);
+      return total + (tokens.includes(normalizedTerm) ? 1 : 0);
+    }, 0);
+    if (score > bestScore) {
+      best = item;
+      bestScore = score;
+    }
   }
-  return null;
+
+  return bestScore > 0 ? best : null;
 }
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
-  const [started, setStarted] = useState(false);
   const [messages, setMessages] = useState([]);
-  const [handoff, setHandoff] = useState(false);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const endRef = useRef(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, thinking, open]);
 
-  function send(text) {
-    const clean = text.trim();
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  function send(value) {
+    const clean = value.trim();
     if (!clean || thinking) return;
-    setMessages((m) => [...m, { role: "user", text: clean }]);
+    setMessages((current) => [...current, { role: "user", text: clean }]);
     setInput("");
-    setHandoff(false);
     setThinking(true);
 
-    setTimeout(() => {
-      const reply = getReply(clean);
-      if (reply) {
-        setMessages((m) => [...m, { role: "bot", text: reply }]);
-      } else {
-        setMessages((m) => [...m, { role: "bot", text: HANDOFF }]);
-        setHandoff(true);
-      }
+    timerRef.current = window.setTimeout(() => {
+      const match = getReply(clean);
+      const response = match
+        ? { role: "bot", text: match.answer, link: match.link, external: match.external }
+        : { role: "bot", text: "I don't have a verified answer for that yet. Try asking about Austine, his manifesto, events, volunteering, voter information, contributions or contact details. You can also reach the campaign team directly." };
+      setMessages((current) => [...current, response]);
       setThinking(false);
-    }, 500);
+    }, 180);
   }
 
   function openPanel() {
     setOpen(true);
-    if (!started) {
-      setStarted(true);
-      setMessages([{ role: "bot", text: GREETING }]);
-    }
+    if (messages.length === 0) setMessages([{ role: "bot", text: GREETING }]);
   }
 
-  const whatsappHref = `https://wa.me/254${SITE.phone[0].slice(
-    1
-  )}?text=${encodeURIComponent(input || "Hello! I have a question about the campaign.")}`;
+  const whatsappHref = `https://wa.me/254${SITE.phone[0].slice(1)}?text=${encodeURIComponent("Hello Austine, I have a question about the campaign.")}`;
 
   return (
     <>
       {open && (
-        <div className={styles.panel} role="dialog" aria-label="Campaign assistant">
+        <section className={styles.panel} role="dialog" aria-modal="false" aria-label="Campaign assistant">
           <div className={styles.header}>
             <div className={styles.headerInfo}>
-              <span className={styles.avatar}>
-                <FaCommentDots />
-              </span>
-              <div>
-                <p className={styles.headerTitle}>Campaign Assistant</p>
-                <p className={styles.headerSub}>Karura Ward 2027</p>
-              </div>
+              <span className={styles.avatar}><FaCommentDots /></span>
+              <div><p className={styles.headerTitle}>Campaign Assistant</p><p className={styles.headerSub}>Karura Ward · Website help</p></div>
             </div>
-            <button
-              className={styles.close}
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-            >
-              <FaTimes />
-            </button>
+            <button className={styles.close} onClick={() => setOpen(false)} aria-label="Close chat"><FaTimes /></button>
           </div>
-
-          <div className={styles.body}>
-            {messages.map((m, i) => (
-              <div key={i} className={m.role === "user" ? styles.msgUser : styles.msgBot}>
-                {m.text}
+          <div className={styles.body} aria-live="polite">
+            {messages.map((message, index) => (
+              <div key={index} className={message.role === "user" ? styles.msgUser : styles.msgBot}>
+                <span>{message.text}</span>
+                {message.link && <Link href={message.link[0]} className={styles.answerLink}>{message.link[1]}</Link>}
+                {message.external && <a href={message.external[0]} target="_blank" rel="noopener noreferrer" className={styles.answerLink}>{message.external[1]}</a>}
               </div>
             ))}
-
-            {thinking && (
-              <div className={styles.msgBot}>
-                <span className={styles.dots}>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-              </div>
-            )}
-
-            {handoff && (
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.handoff}
-              >
-                <FaWhatsapp /> Chat on WhatsApp
-              </a>
-            )}
-
-            {messages.length <= 1 && (
-              <div className={styles.quick}>
-                {QUICK_QUESTIONS.map((q) => (
-                  <button key={q} className={styles.quickBtn} onClick={() => send(q)}>
-                    {q}
-                  </button>
-                ))}
-              </div>
-            )}
+            {thinking && <div className={styles.msgBot} aria-label="Assistant is thinking"><span className={styles.dots}><span /><span /><span /></span></div>}
+            {messages.length <= 1 && <div className={styles.quick}>{QUICK_QUESTIONS.map((question) => <button key={question} className={styles.quickBtn} onClick={() => send(question)}>{question}</button>)}</div>}
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={styles.handoff}><FaWhatsapp /> Contact campaign team</a>
             <div ref={endRef} />
           </div>
-
-          <form
-            className={styles.inputRow}
-            onSubmit={(e) => {
-              e.preventDefault();
-              send(input);
-            }}
-          >
-            <input
-              className={styles.input}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your question..."
-              aria-label="Type your question"
-            />
-            <button type="submit" className={styles.send} aria-label="Send message">
-              <FaPaperPlane />
-            </button>
+          <form className={styles.inputRow} onSubmit={(event) => { event.preventDefault(); send(input); }}>
+            <input className={styles.input} type="text" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask a campaign question…" aria-label="Type your question" maxLength={300} />
+            <button type="submit" className={styles.send} aria-label="Send message" disabled={thinking || !input.trim()}><FaPaperPlane /></button>
           </form>
-        </div>
+        </section>
       )}
-
-      <button
-        className={`${styles.toggle} ${open ? styles.hide : ""}`}
-        onClick={openPanel}
-        aria-label="Open campaign assistant chat"
-      >
-        <FaCommentDots />
-      </button>
+      <button className={`${styles.toggle} ${open ? styles.hide : ""}`} onClick={openPanel} aria-label="Open campaign assistant chat" aria-expanded={open}><FaCommentDots /></button>
     </>
   );
 }
