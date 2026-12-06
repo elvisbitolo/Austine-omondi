@@ -69,3 +69,47 @@
   font-size: 0.95rem;
   color: var(--color-text-light);
 }
+
+.formStatus,
+.formHint {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+.formHint { margin-top: -8px; }
+
+.whatsappAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 12px 6px 0;
+  padding: 10px 18px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.whatsappAction {
+  background: #168a45;
+  border-color: #168a45;
+  color: #fff;
+}
+
+.secondaryAction {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.submit:focus-visible,
+.whatsappAction:focus-visible,
+.secondaryAction:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
