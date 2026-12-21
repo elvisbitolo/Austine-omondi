@@ -176,18 +176,8 @@
 
 @media (max-width: 768px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
-  }
-
-  .developerShowcase {
-    padding: 28px;
-  }
-
-  .developerMonogram {
-    width: 84px;
-    height: 84px;
-    font-size: 1.55rem;
   }
 
   .bottom {
@@ -198,31 +188,6 @@
 }
 
 @media (max-width: 480px) {
-  .developerShowcase {
-    align-items: flex-start;
-    padding: 24px 20px;
-  }
-
-  .developerMonogram {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 48px;
-    height: 48px;
-    font-size: 0.95rem;
-    box-shadow: none;
-  }
-
-  .developerTitle {
-    max-width: calc(100% - 48px);
-  }
-
-  .developerActions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
   .grid {
     grid-template-columns: 1fr;
   }
