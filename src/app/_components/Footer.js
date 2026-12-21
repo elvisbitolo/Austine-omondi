@@ -95,7 +95,6 @@ export default function Footer() {
               </a>
             </div>
           </div>
-        </div>
 
           <div className={styles.col}>
             <h4 className={styles.colTitle}>The Developer</h4>
@@ -117,8 +116,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
-
-
+        </div>
 
         <div className={styles.bottom}>
           <p>&copy; {year} {SITE.name}. All rights reserved.</p>
