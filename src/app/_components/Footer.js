@@ -97,12 +97,35 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className={styles.developerCredit}>
-          <span>Website designed &amp; developed by </span>
-          <a href="https://elvis-bitolo.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo — web developer portfolio">
-            Elvis Bitolo
-          </a>
-        </div>
+        <section className={styles.developerShowcase} aria-labelledby="developer-title">
+          <div className={styles.developerAccent} aria-hidden="true" />
+          <div className={styles.developerContent}>
+            <span className={styles.developerEyebrow}>Digital craftsmanship</span>
+            <h3 id="developer-title" className={styles.developerTitle}>
+              Designed &amp; Developed by <span>Elvis Bitolo</span>
+            </h3>
+            <p className={styles.developerDescription}>
+              Strategy, design and development — bringing ideas to life on the web.
+            </p>
+            <div className={styles.developerActions}>
+              <a
+                href="https://elvis-bitolo.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.portfolioLink}
+                aria-label="Visit Elvis Bitolo's web developer portfolio"
+              >
+                Explore My Portfolio <span aria-hidden="true">↗</span>
+              </a>
+              <div className={styles.developerSocials} aria-label="Developer social profiles">
+                <a href="https://github.com/elvisbitolo" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/elvis-bitolo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+            <p className={styles.developerLocation}>Web Developer <span aria-hidden="true">·</span> Nairobi, Kenya</p>
+          </div>
+          <span className={styles.developerMonogram} aria-hidden="true">EB</span>
+        </section>
 
         <div className={styles.bottom}>
           <p>&copy; {year} {SITE.name}. All rights reserved.</p>
